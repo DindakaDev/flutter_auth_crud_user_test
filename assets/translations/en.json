@@ -1,0 +1,32 @@
+{
+  "auth_login_title": "Login",
+  "auth_email_label": "Email",
+  "auth_email_hint": "Enter a valid email",
+  "auth_email_error": "Invalid email",
+  "auth_password_label": "Password",
+  "auth_password_hint": "Enter a valid password",
+  "auth_password_error": "Invalid password",
+  "auth_button_enter": "Sign In",
+  
+  "users_title": "Users",
+  "users_add": "Add user",
+  "users_edit": "Edit user",
+  "users_name_label": "Name",
+  "users_name_hint": "Enter your full name...",
+  "users_age_label": "Age",
+  "users_age_hint": "Enter your age...",
+  "users_age_param": "Age: {}",
+  "users_created": "Created:",
+  "users_updated": "Updated:",
+  "users_add_title": "Add user",
+  "users_edit_title": "Edit user",
+
+  
+  "common_save": "Save",
+  "common_cancel": "Cancel",
+  "common_edit": "Edit",
+  "common_delete": "Delete",
+  "common_loading": "Loading...",
+  "common_error": "An error occurred",
+  "common_success": "Operation successful"
+}
