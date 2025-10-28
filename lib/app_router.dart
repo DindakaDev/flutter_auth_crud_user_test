@@ -1,6 +1,6 @@
 import 'package:auth_crud_user/presentation/login/login_screen.dart';
 import 'package:auth_crud_user/presentation/users/add_edit/user_add_edit_screen.dart';
-import 'package:auth_crud_user/presentation/users/user_list_screen.dart';
+import 'package:auth_crud_user/presentation/users/list/user_list_screen.dart';
 import 'package:go_router/go_router.dart';
 
 final appRouter = GoRouter(

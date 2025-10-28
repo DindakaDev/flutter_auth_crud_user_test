@@ -21,6 +21,8 @@
   "users_updated": "Actualizado:",
   "users_add_title": "Agregar usuario",
   "users_edit_title": "Editar usuario",
+  "users_saved_success": "Usuario guardado exitosamente",
+  "users_empty": "'No hay usuarios",
 
   
   "common_save": "Guardar",
@@ -29,5 +31,9 @@
   "common_delete": "Eliminar",
   "common_loading": "Cargando...",
   "common_error": "Ha ocurrido un error",
-  "common_success": "Operación exitosa"
+  "common_success": "Operación exitosa",
+  "common_retry": "Reintentar",
+  "common_not_known": "Estado desconocido",
+  "common_delete_confirmation_title": "Confirmar Eliminación",
+  "common_delete_message": "¿Estás seguro de que quieres eliminar a {}?"
 }

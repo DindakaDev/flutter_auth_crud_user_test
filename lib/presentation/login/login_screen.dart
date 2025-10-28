@@ -3,7 +3,7 @@ import 'package:auth_crud_user/app/widgets/custom_field.dart';
 import 'package:auth_crud_user/core/app_strings.dart';
 import 'package:auth_crud_user/presentation/login/bloc/login_bloc.dart';
 import 'package:auth_crud_user/presentation/login/widgets/password_field.dart';
-import 'package:auth_crud_user/presentation/users/user_list_screen.dart';
+import 'package:auth_crud_user/presentation/users/list/user_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -91,6 +91,7 @@ class _EmailField extends StatelessWidget {
         return CustomField(
           label: AppStrings.authEmailLabel,
           hint: AppStrings.authEmailHint,
+          keyboardType: TextInputType.emailAddress,
           onChanged: (email) {
             context.read<LoginBloc>().add(LoginEmailChanged(email));
           },
