@@ -1,12 +1,12 @@
 import 'package:auth_crud_user/core/app_strings.dart';
 import 'package:auth_crud_user/domain/entities/user_data.dart';
 import 'package:auth_crud_user/presentation/users/add_edit/user_add_edit_screen.dart';
-import 'package:auth_crud_user/presentation/users/list/bloc/user_list_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:stacked/stacked.dart';
+import 'user_list_viewmodel.dart';
 
 class UserListScreen extends StatelessWidget {
   static const route = '/users';
@@ -16,81 +16,86 @@ class UserListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(AppStrings.usersTitle)),
-      body: BlocConsumer<UserListBloc, UserListState>(
-        listener: (context, state) {
-          if (state is UserListError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: Colors.red,
+    return ViewModelBuilder<UserListViewModel>.nonReactive(
+      viewModelBuilder: () => UserListViewModel(),
+      onViewModelReady: (model) => model.initialize(),
+      builder: (context, model, child) {
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(AppStrings.usersTitle),
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                onPressed: model.isBusy ? null : model.refreshUsers,
+                tooltip: 'Actualizar',
               ),
-            );
-          }
-        },
-        builder: (context, state) {
-          return _buildBody(context, state);
-        },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          context.pushNamed(UserAddEditScreen.nameAdd);
-        },
-        tooltip: AppStrings.usersAdd,
-        child: const Icon(Icons.add),
-      ),
+            ],
+          ),
+          body: _buildBody(context, model),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () => context.pushNamed(UserAddEditScreen.nameAdd),
+            tooltip: AppStrings.usersAdd,
+            child: const Icon(Icons.add),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildBody(BuildContext context, UserListState state) {
-    if (state is UserListInitial) {
-      context.read<UserListBloc>().add(LoadUsers());
+  Widget _buildBody(BuildContext context, UserListViewModel model) {
+    if (model.isBusy && model.users.isEmpty) {
       return const Center(child: CircularProgressIndicator());
-    } else if (state is UserListLoading) {
-      return const Center(child: CircularProgressIndicator());
-    } else if (state is UserListEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.people_outline, size: 64, color: Colors.grey),
-            Text(AppStrings.usersEmpty),
-          ],
-        ),
-      );
-    } else if (state is UserListLoaded) {
-      return _listUsersWidget(context, state.users);
-    } else if (state is UserListError) {
+    } else if (model.hasError) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(Icons.error_outline, size: 64, color: Colors.red),
             const SizedBox(height: 16),
-            Text(state.message),
+            Text(model.errorMessage),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () => context.read<UserListBloc>().add(LoadUsers()),
+              onPressed: model.loadUsers,
               child: Text(AppStrings.commonRetry),
             ),
           ],
         ),
       );
+    } else if (model.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.people_outline, size: 64, color: Colors.grey),
+            const SizedBox(height: 16),
+            Text(AppStrings.usersEmpty),
+          ],
+        ),
+      );
+    } else if (model.hasUsers) {
+      return _listUsersWidget(context, model);
     } else {
       return Center(child: Text(AppStrings.commonNotKnown));
     }
   }
 
-  Widget _listUsersWidget(BuildContext context, List<UserData> users) {
-    return ListView.builder(
-      itemCount: users.length,
-      padding: const EdgeInsets.only(bottom: 150),
-      itemBuilder: (context, index) => _itemUserWidget(context, users[index]),
+  Widget _listUsersWidget(BuildContext context, UserListViewModel model) {
+    return RefreshIndicator(
+      onRefresh: model.refreshUsers,
+      child: ListView.builder(
+        itemCount: model.users.length,
+        padding: const EdgeInsets.only(bottom: 150),
+        itemBuilder: (context, index) =>
+            _itemUserWidget(context, model.users[index], model),
+      ),
     );
   }
 
-  Widget _itemUserWidget(BuildContext context, UserData user) {
+  Widget _itemUserWidget(
+    BuildContext context,
+    UserData user,
+    UserListViewModel model,
+  ) {
     final dateFormat = DateFormat('dd MMM yyyy, hh:mm a');
     final createdAt = dateFormat.format(user.createdAt);
     final updatedAt = dateFormat.format(user.updatedAt);
@@ -139,54 +144,24 @@ class UserListScreen extends StatelessWidget {
                 TextButton.icon(
                   icon: const Icon(Icons.edit, color: Colors.blue),
                   label: Text(AppStrings.usersEdit),
-                  onPressed: () {
-                    context.pushNamed(
-                      UserAddEditScreen.nameEdit,
-                      pathParameters: {'id': user.id},
-                    );
-                  },
+                  onPressed: () => context.pushNamed(
+                    UserAddEditScreen.nameEdit,
+                    pathParameters: {'id': user.id},
+                  ),
                 ),
                 const SizedBox(width: 10),
                 TextButton.icon(
                   icon: const Icon(Icons.delete, color: Colors.red),
                   label: Text(AppStrings.commonDelete),
-                  onPressed: () {
-                    _showDeleteDialog(context, user);
-                  },
+                  onPressed: () => _showDeleteDialog(context, user, () {
+                    model.deleteUser(user.id);
+                  }),
                 ),
               ],
             ),
           ],
         ),
       ),
-    );
-  }
-
-  void _showDeleteDialog(BuildContext context, UserData user) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(AppStrings.commonDeleteConfirmationTitle),
-          content: Text('common_delete_message'.tr(args: [user.name])),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(AppStrings.commonCancel),
-            ),
-            TextButton(
-              onPressed: () {
-                context.read<UserListBloc>().add(DeleteUser(user.id));
-                Navigator.of(context).pop();
-              },
-              child: Text(
-                AppStrings.commonDelete,
-                style: TextStyle(color: Colors.red),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 
@@ -200,6 +175,38 @@ class UserListScreen extends StatelessWidget {
         const SizedBox(width: 4),
         Text(text, style: TextStyle(color: Colors.grey.shade700)),
       ],
+    );
+  }
+
+  void _showDeleteDialog(
+    BuildContext context,
+    UserData user,
+    VoidCallback onContinue,
+  ) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(AppStrings.commonDeleteConfirmationTitle),
+          content: Text('common_delete_message'.tr(args: [user.name])),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(AppStrings.commonCancel),
+            ),
+            TextButton(
+              onPressed: () {
+                onContinue();
+                Navigator.of(context).pop();
+              },
+              child: Text(
+                AppStrings.commonDelete,
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

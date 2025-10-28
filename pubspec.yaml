@@ -41,10 +41,8 @@ dependencies:
   # Administrar strings
   easy_localization: ^3.0.8
   easy_localization_loader: ^2.0.2
-  # Bloc
-  bloc:
-  flutter_bloc: ^9.1.1
-  equatable: ^2.0.7
+  # Viewmodel - MVVM
+  stacked: ^3.5.0
   # Dio - Lo agregamos para meter excepciones de api mas reales
   dio: ^5.9.0
 

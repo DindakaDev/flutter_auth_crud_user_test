@@ -10,9 +10,9 @@ import 'package:auth_crud_user/domain/usecases/users/delete_user_use_case.dart';
 import 'package:auth_crud_user/domain/usecases/users/get_user_use_case.dart';
 import 'package:auth_crud_user/domain/usecases/users/get_users_use_case.dart';
 import 'package:auth_crud_user/domain/usecases/users/update_user_use_case.dart';
-import 'package:auth_crud_user/presentation/login/bloc/login_bloc.dart';
-import 'package:auth_crud_user/presentation/users/add_edit/bloc/user_form_bloc.dart';
-import 'package:auth_crud_user/presentation/users/list/bloc/user_list_bloc.dart';
+import 'package:auth_crud_user/presentation/login/login_viewmodel.dart';
+import 'package:auth_crud_user/presentation/users/add_edit/user_add_edit_viewmodel.dart';
+import 'package:auth_crud_user/presentation/users/list/user_list_viewmodel.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
@@ -39,20 +39,8 @@ initDependencies() async {
   sl.registerLazySingleton(() => DeleteUserUseCase(sl()));
   //---   END:   USERS USE CASE   ---
 
-  // Bloc
-  sl.registerFactory(() => LoginBloc(sl()));
-
-   sl.registerFactory(() => UserListBloc(
-      getUsersUseCase: sl(),
-      deleteUserUseCase: sl(),
-    ));
-    
-    sl.registerFactoryParam<UserFormBloc, String?, void>(
-      (userId, _) => UserFormBloc(
-        getUserUseCase: sl(),
-        createUserUseCase: sl(),
-        updateUserUseCase: sl(),
-        userId: userId,
-      ),
-    );
+  // ViewModel
+  sl.registerFactory(() => LoginViewModel());
+  sl.registerFactory(() => UserListViewModel());
+  sl.registerFactory(() => UserAddEditViewModel());
 }
