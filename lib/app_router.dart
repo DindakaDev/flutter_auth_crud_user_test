@@ -1,6 +1,5 @@
 import 'package:auth_crud_user/presentation/login/login_screen.dart';
 import 'package:auth_crud_user/presentation/users/add_edit/user_add_edit_screen.dart';
-import 'package:auth_crud_user/presentation/users/detail/user_detail.dart';
 import 'package:auth_crud_user/presentation/users/user_list_screen.dart';
 import 'package:go_router/go_router.dart';
 
@@ -28,14 +27,6 @@ final appRouter = GoRouter(
           builder: (context, state) {
             final id = state.pathParameters['id']!;
             return UserAddEditScreen(id: id);
-          },
-        ),
-        GoRoute(
-          path: UserDetail.route,
-          name: UserDetail.name,
-          builder: (context, state) {
-            final id = state.pathParameters['id']!;
-            return UserDetail(id: id);
           },
         ),
       ]
