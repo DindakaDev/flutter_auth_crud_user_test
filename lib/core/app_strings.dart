@@ -10,6 +10,9 @@ class AppStrings {
   static String get authPasswordLabel => 'auth_password_label'.tr();
   static String get authPasswordHint => 'auth_password_hint'.tr();
   static String get authButtonEnter => 'auth_button_enter'.tr();
+  static String get authFillAllFields => 'auth_fill_all_fields'.tr();
+  static String get authEmailError => 'auth_email_error'.tr();
+
 
   // Users
   static String get usersTitle => 'users_title'.tr();
