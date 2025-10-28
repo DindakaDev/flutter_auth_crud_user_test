@@ -9,6 +9,7 @@ class CustomField extends StatelessWidget {
   final IconData? prefixIcon;
   final Function(String)? onChanged;
   final String? Function(String?)? validator;
+  final String? errorText;
 
   const CustomField({
     super.key,
@@ -20,6 +21,7 @@ class CustomField extends StatelessWidget {
     this.prefixIcon,
     this.onChanged,
     this.validator,
+    this.errorText,
   });
 
   @override
@@ -45,6 +47,20 @@ class CustomField extends StatelessWidget {
             borderSide: BorderSide(color: theme.primaryColor, width: 2),
             borderRadius: BorderRadius.circular(12),
           ),
+          errorText: errorText,
+          errorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.red, width: 2),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.red, width: 2),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          errorStyle: const TextStyle(
+            color: Colors.red,
+            fontWeight: FontWeight.w500,
+          ),
+          errorMaxLines: 2,
         ),
       ),
     );

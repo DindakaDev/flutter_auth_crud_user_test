@@ -7,6 +7,7 @@
   "auth_password_hint": "Ingresa una contraseña válida",
   "auth_password_error": "Contraseña inválida",
   "auth_button_enter": "Ingresar",
+  "auth_fill_all_fields":"Por favor, completa todos los campos",
   
   "users_title": "Usuarios",
   "users_add": "Agregar usuario",

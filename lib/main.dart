@@ -1,3 +1,4 @@
+import 'package:auth_crud_user/app/di/injector.dart';
 import 'package:auth_crud_user/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easy_localization_loader/easy_localization_loader.dart';
@@ -5,8 +6,8 @@ import 'package:flutter/material.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-  await EasyLocalization.ensureInitialized();
-
+  await initDependencies();
+  await EasyLocalization.ensureInitialized();  
   runApp(
     EasyLocalization(
       supportedLocales: const [

@@ -7,6 +7,7 @@
   "auth_password_hint": "Enter a valid password",
   "auth_password_error": "Invalid password",
   "auth_button_enter": "Sign In",
+  "auth_fill_all_fields": "Please fill in all fields",
   
   "users_title": "Users",
   "users_add": "Add user",

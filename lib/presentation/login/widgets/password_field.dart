@@ -6,6 +6,7 @@ class PasswordField extends StatefulWidget {
   final TextEditingController? controller;
   final Function(String)? onChanged;
   final String? Function(String?)? validator;
+  final String? errorText;
 
   const PasswordField({
     super.key,
@@ -14,6 +15,7 @@ class PasswordField extends StatefulWidget {
     this.controller,
     this.onChanged,
     this.validator,
+    this.errorText,
   });
 
   @override
@@ -55,6 +57,20 @@ class _AppPasswordFieldState extends State<PasswordField> {
             borderSide: BorderSide(color: theme.primaryColor, width: 2),
             borderRadius: BorderRadius.circular(12),
           ),
+          errorText: widget.errorText,
+          errorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.red, width: 2),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.red, width: 2),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          errorStyle: const TextStyle(
+            color: Colors.red,
+            fontWeight: FontWeight.w500,
+          ),
+          errorMaxLines: 2,
         ),
       ),
     );
